@@ -2,53 +2,93 @@
   "use strict";
 
   const UNIT_PRICE = 250;
-  const FREE_DELIVERY_THRESHOLD = 2000; // Fixed: >= 2000 (8 buckets) qualifies for free delivery
+  const FREE_DELIVERY_THRESHOLD = 2000;
   const DELIVERY_FEE = 150;
   const WA_NUMBER = "923365141040";
-  const STORAGE_KEY = "floss_mahal_cart_v2";
+  const STORAGE_KEY = "floss_mahal_cart_v3";
 
   const FLAVOURS = [
     {
       id: "apple",
-      index: "01",
+      index: "01 / 04",
       theme: "apple",
       cardClass: "card-apple",
       image: "assets/green-apple.jpg",
-      en: { name: "Green Apple", desc: "Crisp, tangy green apple flavour.", watermark: "GREEN APPLE" },
-      ur: { name: "سبز سیب", desc: "تازہ اور کھٹا میٹھا سبز سیب کا ذائقہ۔", watermark: "سبز سیب" }
+      en: {
+        name: "Green Apple",
+        note: "Crisp · Bright Tart · Refreshing",
+        desc: "Crisp, tangy green apple spun into weightless silk — sealed airtight to lock in crunch and aroma.",
+        watermark: "GREEN APPLE"
+      },
+      ur: {
+        name: "سبز سیب",
+        note: "تازہ · کھٹا میٹھا · خوشبودار",
+        desc: "تازہ اور کھٹا میٹھا سبز سیب جو ایئر ٹائٹ بالٹی میں محفوظ کیا گیا ہے۔",
+        watermark: "سبز سیب"
+      }
     },
     {
       id: "raspberry",
-      index: "02",
+      index: "02 / 04",
       theme: "raspberry",
       cardClass: "card-raspberry",
       image: "assets/blue-raspberry.jpg",
-      en: { name: "Blue Raspberry", desc: "Sweet, vibrant blue raspberry flavour.", watermark: "BLUE RASPBERRY" },
-      ur: { name: "بلیو رسبیری", desc: "میٹھا اور خوشبودار بلیو رسبیری ذائقہ۔", watermark: "بلیو رسبیری" }
+      en: {
+        name: "Blue Raspberry",
+        note: "Berry Sweet · Electric · Crowd Favourite",
+        desc: "Vibrant, sweet blue raspberry clouds — Okara’s #1 pick for birthdays and midnight sweet cravings.",
+        watermark: "BLUE RASPBERRY"
+      },
+      ur: {
+        name: "بلیو رسبیری",
+        note: "میٹھا · دلکش · سب سے زیادہ پسندیدہ",
+        desc: "خوشبودار اور میٹھا بلیو رسبیری — سالگرہ اور پارٹیوں کا سب سے مقبول ذائقہ۔",
+        watermark: "بلیو رسبیری"
+      }
     },
     {
       id: "watermelon",
-      index: "03",
+      index: "03 / 04",
       theme: "watermelon",
       cardClass: "card-watermelon",
       image: "assets/watermelon.jpg",
-      en: { name: "Watermelon", desc: "Fresh, juicy watermelon flavour.", watermark: "WATERMELON" },
-      ur: { name: "تربوز", desc: "تازہ اور رسیلے تربوز کا ذائقہ۔", watermark: "تربوز" }
+      en: {
+        name: "Watermelon",
+        note: "Juicy · Rose Blush · Summer Lush",
+        desc: "Fresh, juicy watermelon spun into blush-pink clouds — effortless for mehndis and baby showers.",
+        watermark: "WATERMELON"
+      },
+      ur: {
+        name: "تربوز",
+        note: "رسیلا · گلابی · تروتازہ",
+        desc: "تازہ اور رسیلے تربوز کا ذائقہ — مہندی اور خاندانی تقریبات کے لیے بہترین۔",
+        watermark: "تربوز"
+      }
     },
     {
       id: "grape",
-      index: "04",
+      index: "04 / 04",
       theme: "grape",
       cardClass: "card-grape",
       image: "assets/grape.jpg",
-      en: { name: "Grape", desc: "Rich, sweet grape flavour.", watermark: "GRAPE" },
-      ur: { name: "انگور", desc: "گہرا اور میٹھا انگور کا ذائقہ۔", watermark: "انگور" }
+      en: {
+        name: "Grape",
+        note: "Velvet Rich · Deep Berry · Classic",
+        desc: "Deep, velvety grape flavour with a rich nostalgic finish that melts cleanly on the palate.",
+        watermark: "GRAPE"
+      },
+      ur: {
+        name: "انگور",
+        note: "گہرا · میٹھا · کلاسک",
+        desc: "گہرے اور میٹھے انگور کا کلاسک ذائقہ جو منہ میں گھل جائے۔",
+        watermark: "انگور"
+      }
     }
   ];
 
   const OCCASIONS = {
     birthdays: {
-      bundleCountEach: 3, // 12 buckets = Rs. 3,000
+      bundleCountEach: 3,
       en: {
         badge: "FREE DELIVERY INCLUDED",
         title: "Birthday Party Pack (12 Buckets)",
@@ -67,7 +107,7 @@
       }
     },
     weddings: {
-      bundleCountEach: 6, // 24 buckets
+      bundleCountEach: 6,
       en: {
         badge: "WEDDING FAVOURS",
         title: "Wedding Sweet Table Pack (24 Buckets)",
@@ -86,7 +126,7 @@
       }
     },
     mehndi: {
-      bundleCountEach: 4, // 16 buckets
+      bundleCountEach: 4,
       en: {
         badge: "MEHNDI SPECIAL",
         title: "Mehndi Dholki Pack (16 Buckets)",
@@ -105,7 +145,7 @@
       }
     },
     baby: {
-      bundleCountEach: 2, // 8 buckets
+      bundleCountEach: 2,
       en: {
         badge: "FREE DELIVERY THRESHOLD",
         title: "Baby Shower Pastel Pack (8 Buckets)",
@@ -127,11 +167,11 @@
       bundleCountEach: 2,
       en: {
         badge: "MOVIE NIGHT & FRIENDS",
-        title: "House Party Variety Box (8 Buckets)",
+        title: "House Party Tasting Box (8 Buckets)",
         desc: "2× Green Apple, 2× Blue Raspberry, 2× Watermelon, 2× Grape — share all 4 flavours with zero delivery fee.",
         price: "Rs. 2,000",
         note: "Free delivery in Okara · Delivered in 45–60 mins (10am–10pm)",
-        btn: "ADD VARIETY BOX TO ORDER"
+        btn: "ADD TASTING BOX TO ORDER"
       },
       ur: {
         badge: "دوستوں کی محفل",
@@ -146,41 +186,72 @@
 
   const I18N = {
     en: {
-      promo: "◆ FREE DELIVERY IN OKARA ON ORDERS RS. 2,000+ (8 BUCKETS) · FLAT RS. 150 UNDER RS. 2,000",
-      brandSub: "Okara · Made Fresh",
+      promo: "✦ COMPLIMENTARY DELIVERY IN OKARA ON ORDERS RS. 2,000+ (8 BUCKETS) · HAND-SPUN DAILY 10AM – 10PM ✦",
+      brandSub: "Artisanal Confectionery · Okara",
+      navCollection: "Collection",
+      navEvents: "Events",
+      navReviews: "Reviews",
+      navOrder: "Order",
       bagLabel: "Order",
-      heroSubtitle: "SWEET CLOUDS FOR EVERY OCCASION",
-      badgeWeight: "50G BUCKET",
-      badgeFresh: "MADE FRESH",
-      badgeDelivery: "FREE DELIVERY RS. 2,000+",
-      badgePrice: "RS. 250 / BUCKET",
+      heroSubtitle: "SWEET CLOUDS CRAFTED FOR UNFORGETTABLE CELEBRATIONS",
+      specWeightNum: "50g",
+      specWeightLbl: "Airtight Tub",
+      specPriceNum: "Rs. 250",
+      specPriceLbl: "Per Bucket",
+      specDelivNum: "45–60m",
+      specDelivLbl: "Okara Dispatch",
+      chooseFlavour: "Select Signature Flavour",
       flavourApple: "Green Apple",
       flavourRaspberry: "Blue Raspberry",
       flavourWatermelon: "Watermelon",
       flavourGrape: "Grape",
-      yourBucket: "YOUR BUCKET",
+      badgeFresh: "SPUN FRESH TO ORDER",
+      yourBucket: "YOUR SELECTION",
+      badgeDelivery: "FREE DELIVERY 2,000+",
       itemSubtotal: "Subtotal",
-      buyNow: "BUY NOW",
+      buyNow: "ORDER THIS BUCKET",
       viewOrder: "VIEW ORDER",
-      menuHeading: "Our Flavours (50g bucket)",
-      menuSub: "Spun fresh to order in sealed food-grade buckets — Rs. 250 each.",
-      varietyBtn: "+ Add Variety Box (8 Buckets · Rs. 2,000 · Free Delivery)",
-      celebrationsHeading: "For every celebration",
-      celebrationsSub: "Tap an occasion to pick a ready-made party bundle or request a live cotton candy counter in Okara.",
+      trustRating: "4.9/5 Loved Across Okara",
+      trustSeal: "Airtight Food-Grade 50g Tubs",
+      trustPay: "Cash on Delivery · JazzCash · EasyPaisa",
+      trustFresh: "Made Fresh by Bilal & Ahmad",
+      collectionEyebrow: "THE SIGNATURE COLLECTION",
+      menuHeading: "Four Artisanal Flavours (50g Bucket)",
+      menuSub: "Every bucket is spun fresh upon order and sealed for crisp cloud texture — Rs. 250 each.",
+      spotlightBadge: "MOST POPULAR · UNLOCKS FREE DELIVERY",
+      spotlightTitle: "The Okara Tasting Box — 8 Buckets (2 of Every Flavour)",
+      spotlightDesc: "Can’t pick one? Share Green Apple, Blue Raspberry, Watermelon & Grape with family or friends and save Rs. 150 on delivery automatically.",
+      spotlightPrice: "Rs. 2,000",
+      spotlightSave: "FREE Okara Delivery Included",
+      varietyBtn: "+ ADD 8-BUCKET TASTING BOX",
+      craftEyebrow: "THE FLOSS MAHAL STANDARD",
+      craftHeading: "Why Okara Chooses Our Clouds",
+      craft1Title: "Spun Fresh, Never Warehoused",
+      craft1Body: "We never stock weeks-old bags. Your 50g bucket is spun to order between 10am and 10pm so every strand melts softly on the tongue.",
+      craft2Title: "Airtight Humidity-Lock Tub",
+      craft2Body: "Sealed snap-lid containers preserve fluffiness for 5–7 days and travel neatly to birthdays, mehndi tables, or surprise doorsteps.",
+      craft3Title: "60-Second WhatsApp Concierge",
+      craft3Body: "No app downloads or logins. Pick your buckets, choose Cash on Delivery, JazzCash, or EasyPaisa, and confirm straight on WhatsApp.",
+      celebrationsEyebrow: "BESPOKE CELEBRATIONS",
+      celebrationsHeading: "Curated for Every Milestone",
+      celebrationsSub: "Select your occasion to preview ready-to-order party packs or request a custom bulk quote in Okara.",
       occBirthdays: "Birthdays",
       occWeddings: "Weddings",
       occMehndi: "Mehndi",
       occBaby: "Baby showers",
       occParties: "Parties",
       askEventQuote: "Ask about custom bulk pricing",
-      reviewsHeading: "What customers say",
+      reviewsEyebrow: "VERIFIED LOCAL LOVE",
+      reviewsHeading: "What Okara Customers Say",
       reviewsSub: "Tag @flossmahal on Instagram with your bucket photo for priority party perks.",
       writeReview: "WRITE A REVIEW",
+      verifiedBuyer: "Verified Order",
       rev1Text: "\"Ordered 12 buckets for my nephew's birthday in Model Town — super fresh, sealed properly, and kids loved the Blue Raspberry.\"",
       rev2Text: "\"Green Apple actually tastes tangy and crisp instead of just plain sugar. Fast WhatsApp delivery right before mehndi guests arrived.\"",
       rev3Text: "\"Grabbed the 8-bucket Variety Box for family movie night. Free delivery kicked in smoothly and JazzCash made it effortless.\"",
-      orderHeading: "Your order",
-      emptyCart: "Nothing selected yet — pick a flavour or the 8-bucket Variety Box above.",
+      orderEyebrow: "DIRECT WHATSAPP CHECKOUT",
+      orderHeading: "Your Order",
+      emptyCart: "Nothing selected yet — pick a flavour or the 8-bucket Tasting Box above.",
       itemsSubtotal: "Items subtotal",
       deliveryFeeLabel: "Okara delivery",
       totalLabel: "Total",
@@ -188,13 +259,14 @@
       labelAddress: "Full address in Okara",
       labelPayment: "Payment method",
       payCOD: "Cash on Delivery",
-      giftToggle: "Sending as a gift or party favour? Add a note",
+      giftToggle: "Sending as a gift or party favour? Add a custom note",
       labelGiftNote: "Gift / custom sticker message",
       formHintEmpty: "Select at least 1 bucket and enter your name & Okara address.",
       formHintNeedInfo: "Enter your name and Okara address to unlock WhatsApp checkout.",
       formHintReady: "Ready! Tapping below opens WhatsApp with your itemized order.",
       sendWa: "SEND ORDER ON WHATSAPP",
-      infoHeading: "Info",
+      infoEyebrow: "DELIVERY & SERVICE",
+      infoHeading: "Essential Details",
       infoHoursTitle: "Hours",
       infoHoursBody: "10am – 10pm daily · Freshly spun to order (45–60 min delivery across Okara).",
       infoDeliveryTitle: "Delivery",
@@ -224,44 +296,76 @@
       privacyBody: "Floss Mahal collects only the name, delivery address, and order preferences you choose to send via WhatsApp to fulfill your cotton candy order in Okara. Your cart items are stored locally in your browser (localStorage) for convenience and are never sold or shared with third-party advertisers.",
       termsBody: "Orders are prepared fresh daily between 10am and 10pm in Okara. Free delivery applies automatically to orders of Rs. 2,000 or more; orders below Rs. 2,000 incur a Rs. 150 delivery fee. Bulk event orders require confirmation via WhatsApp.",
       freeWord: "FREE",
-      cottonCandyTag: "COTTON CANDY"
+      signatureTag: "SIGNATURE CLOUD",
+      quickBuyBtn: "BUY NOW"
     },
     ur: {
-      promo: "◆ اوکاڑہ میں Rs. 2,000+ (8 بالٹیاں) پر مفت ڈیلیوری · Rs. 2,000 سے کم پر صرف Rs. 150 چارجز",
-      brandSub: "اوکاڑہ · تازہ تیاری",
+      promo: "✦ اوکاڑہ میں Rs. 2,000+ (8 بالٹیاں) پر مفت ڈیلیوری · روزانہ صبح 10 تا رات 10 تازہ تیاری ✦",
+      brandSub: "آرٹیزنل کاٹن کینڈی · اوکاڑہ",
+      navCollection: "فلیورز",
+      navEvents: "تقریبات",
+      navReviews: "آراء",
+      navOrder: "آرڈر",
       bagLabel: "آرڈر",
-      heroSubtitle: "ہر تقریب کے لیے میٹھے بادل",
-      badgeWeight: "50 گرام بالٹی",
-      badgeFresh: "تازہ تیار کردہ",
-      badgeDelivery: "2,000+ پر مفت ڈیلیوری",
-      badgePrice: "Rs. 250 / بالٹی",
+      heroSubtitle: "ہر خاص تقریب کے لیے نفیس اور میٹھے بادل",
+      specWeightNum: "50g",
+      specWeightLbl: "ایئر ٹائٹ بالٹی",
+      specPriceNum: "Rs. 250",
+      specPriceLbl: "فی بالٹی",
+      specDelivNum: "45–60m",
+      specDelivLbl: "اوکاڑہ ڈیلیوری",
+      chooseFlavour: "پسندیدہ فلیور منتخب کریں",
       flavourApple: "سبز سیب",
       flavourRaspberry: "بلیو رسبیری",
       flavourWatermelon: "تربوز",
       flavourGrape: "انگور",
-      yourBucket: "آپ کی بالٹی",
+      badgeFresh: "آرڈر پر تازہ تیار کردہ",
+      yourBucket: "آپ کا انتخاب",
+      badgeDelivery: "2,000+ پر مفت ڈیلیوری",
       itemSubtotal: "کل قیمت",
-      buyNow: "ابھی خریدیں",
+      buyNow: "یہ بالٹی آرڈر کریں",
       viewOrder: "آرڈر دیکھیں",
-      menuHeading: "ہمارے فلیورز (50 گرام بالٹی)",
-      menuSub: "آرڈر پر تازہ تیار کردہ ایئر ٹائٹ بالٹیاں — ہر بالٹی Rs. 250۔",
-      varietyBtn: "+ ورائٹی باکس شامل کریں (8 بالٹیاں · Rs. 2,000 · مفت ڈیلیوری)",
-      celebrationsHeading: "ہر تقریب کے لیے",
-      celebrationsSub: "تیار شدہ پارٹی بنڈل منتخب کریں یا اوکاڑہ میں لائیو کاؤنٹر بُک کریں۔",
+      trustRating: "4.9/5 اوکاڑہ بھر میں مقبول",
+      trustSeal: "ایئر ٹائٹ فوڈ گریڈ 50 گرام بالٹی",
+      trustPay: "کیش آن ڈیلیوری · جاز کیش · ایزی پیسہ",
+      trustFresh: "بلال اور احمد کی تازہ تیاری",
+      collectionEyebrow: "خصوصی کلیکشن",
+      menuHeading: "چار منفرد فلیورز (50 گرام بالٹی)",
+      menuSub: "ہر بالٹی آرڈر پر تازہ تیار کر کے ایئر ٹائٹ پیک کی جاتی ہے — قیمت Rs. 250۔",
+      spotlightBadge: "سب سے زیادہ مقبول · مفت ڈیلیوری",
+      spotlightTitle: "اوکاڑہ ٹیسٹنگ باکس — 8 بالٹیاں (ہر فلیور کی 2)",
+      spotlightDesc: "چاروں فلیورز (سبز سیب، بلیو رسبیری، تربوز اور انگور) ایک ساتھ منگوائیں اور Rs. 150 ڈیلیوری فیس بچائیں۔",
+      spotlightPrice: "Rs. 2,000",
+      spotlightSave: "اوکاڑہ میں مفت ڈیلیوری شامل",
+      varietyBtn: "+ 8 بالٹیوں کا ٹیسٹنگ باکس شامل کریں",
+      craftEyebrow: "Floss Mahal کا معیار",
+      craftHeading: "اوکاڑہ ہمارے بادل کیوں پسند کرتا ہے",
+      craft1Title: "فوری تازہ تیاری، پرانا اسٹاک نہیں",
+      craft1Body: "صبح 10 سے رات 10 بجے تک ہر 50 گرام بالٹی تازہ آرڈر پر تیار کی جاتی ہے۔",
+      craft2Title: "ایئر ٹائٹ نمی سے محفوظ بالٹی",
+      craft2Body: "محفوظ ڈھکن 5 سے 7 دن تک تازگی برقرار رکھتا ہے اور گفٹ دینے کے لیے بہترین ہے۔",
+      craft3Title: "60 سیکنڈ میں واٹس ایپ آرڈر",
+      craft3Body: "بغیر کسی ایپ کے فلیورز منتخب کریں اور جاز کیش، ایزی پیسہ یا کیش آن ڈیلیوری سے آرڈر کریں۔",
+      celebrationsEyebrow: "خاص تقریبات",
+      celebrationsHeading: "ہر خوشی کے موقع کے لیے",
+      celebrationsSub: "اپنی تقریب کے مطابق پارٹی پیک منتخب کریں یا اوکاڑہ میں بلک ریٹس حاصل کریں۔",
       occBirthdays: "سالگرہ",
       occWeddings: "شادیاں",
       occMehndi: "مہندی",
       occBaby: "بے بی شاور",
       occParties: "پارٹیز",
       askEventQuote: "کسٹم بلک ریٹس پوچھیں",
-      reviewsHeading: "کسٹمرز کی رائے",
+      reviewsEyebrow: "کسٹمرز کا اعتماد",
+      reviewsHeading: "اوکاڑہ کے کسٹمرز کی رائے",
       reviewsSub: "انسٹاگرام پر @flossmahal کو ٹیگ کریں اور پارٹی آرڈرز پر ترجیحی فوائد پائیں۔",
       writeReview: "ریویو لکھیں",
+      verifiedBuyer: "تصدیق شدہ آرڈر",
       rev1Text: "\"ماڈل ٹاؤن میں بھتیجے کی سالگرہ کے لیے 12 بالٹیاں منگوائیں — بالکل تازہ اور بچوں کو بلیو رسبیری بہت پسند آیا۔\"",
       rev2Text: "\"سبز سیب کا ذائقہ واقعی تروتازہ ہے۔ مہندی کے مہمانوں کے آنے سے پہلے واٹس ایپ پر فوری ڈیلیوری مل گئی۔\"",
       rev3Text: "\"فیملی مووی نائٹ کے لیے 8 بالٹیوں کا ورائٹی باکس لیا، مفت ڈیلیوری اور جاز کیش سے ادائیگی بہت آسان رہی۔\"",
+      orderEyebrow: "براہِ راست واٹس ایپ چیک آؤٹ",
       orderHeading: "آپ کا آرڈر",
-      emptyCart: "ابھی کچھ منتخب نہیں کیا گیا — اوپر سے فلیور یا ورائٹی باکس شامل کریں۔",
+      emptyCart: "ابھی کچھ منتخب نہیں کیا گیا — اوپر سے فلیور یا ٹیسٹنگ باکس شامل کریں۔",
       itemsSubtotal: "آئٹمز کا ٹوٹل",
       deliveryFeeLabel: "اوکاڑہ ڈیلیوری",
       totalLabel: "مجموعی رقم",
@@ -275,7 +379,8 @@
       formHintNeedInfo: "واٹس ایپ پر آرڈر بھیجنے کے لیے نام اور پتہ درج کریں۔",
       formHintReady: "تیار ہے! نیچے بٹن دبانے سے مکمل تفصیل واٹس ایپ پر کھل جائے گی۔",
       sendWa: "واٹس ایپ پر آرڈر بھیجیں",
-      infoHeading: "معلومات",
+      infoEyebrow: "ڈیلیوری اور سروس",
+      infoHeading: "اہم معلومات",
       infoHoursTitle: "اوقات کار",
       infoHoursBody: "روزانہ صبح 10 سے رات 10 بجے تک · اوکاڑہ میں 45–60 منٹ میں ڈیلیوری۔",
       infoDeliveryTitle: "ڈیلیوری",
@@ -305,7 +410,8 @@
       privacyBody: "Floss Mahal صرف وہی نام، پتہ اور آرڈر کی تفصیلات استعمال کرتا ہے جو آپ اوکاڑہ میں آرڈر کی ترسیل کے لیے واٹس ایپ پر بھیجتے ہیں۔ آپ کی کارٹ سہولت کے لیے براؤزر میں محفوظ رہتی ہے۔",
       termsBody: "اوکاڑہ میں روزانہ صبح 10 تا رات 10 بجے تازہ آرڈرز تیار کیے جاتے ہیں۔ Rs. 2,000 یا زائد کے آرڈرز پر مفت ڈیلیوری لاگو ہوتی ہے۔",
       freeWord: "مفت",
-      cottonCandyTag: "کاٹن کینڈی"
+      signatureTag: "خصوصی فلیور",
+      quickBuyBtn: "ابھی خریدیں"
     }
   };
 
@@ -350,6 +456,7 @@
     heroIndex: document.getElementById("heroIndex"),
     heroTitle: document.getElementById("heroTitle"),
     heroDesc: document.getElementById("heroDesc"),
+    heroNotes: document.getElementById("heroNotes"),
     heroImg: document.getElementById("heroImg"),
     heroCardFlavour: document.getElementById("heroCardFlavour"),
     heroQty: document.getElementById("heroQty"),
@@ -415,8 +522,8 @@
           : "کل صبح 10 بجے کے لیے پری آرڈر · اوکاڑہ";
       } else {
         el.openStatus.textContent = isOpen
-          ? "Open now · Fresh spinning in Okara"
-          : "10am – 10pm · Pre-order for tomorrow";
+          ? "Open Now · Spinning Fresh in Okara"
+          : "10am – 10pm · Pre-Order for Tomorrow";
       }
     } catch {
       el.openStatus.textContent = "10am – 10pm · Okara";
@@ -429,9 +536,10 @@
     document.body.setAttribute("data-theme", f.theme);
 
     el.heroWatermark.textContent = f[lang].watermark;
-    el.heroIndex.textContent = `${f.index} — ${t.cottonCandyTag}`;
+    el.heroIndex.textContent = `${f.index} · ${t.signatureTag}`;
     el.heroTitle.textContent = f[lang].name;
     el.heroDesc.textContent = f[lang].desc;
+    el.heroNotes.textContent = f[lang].note;
     el.heroImg.src = f.image;
     el.heroImg.alt = `${f[lang].name} 50g cotton candy bucket by Floss Mahal`;
     el.heroCardFlavour.textContent = `${f[lang].name} · ${fmtRs(UNIT_PRICE)}`;
@@ -457,6 +565,7 @@
           <div class="card-media">
             <img src="${f.image}" alt="${copy.name} 50g bucket" width="260" height="260" loading="lazy">
           </div>
+          <p class="card-note">${copy.note}</p>
           <div class="card-head">
             <h3 class="card-title">${copy.name}</h3>
             <span class="card-price">${fmtRs(UNIT_PRICE)}</span>
@@ -468,7 +577,7 @@
               <span class="step-qty">${qty}</span>
               <button type="button" class="step-btn" data-qty-action="plus" data-id="${f.id}" aria-label="Increase ${copy.name}">+</button>
             </div>
-            <button type="button" class="btn btn-primary card-buy" data-buy-id="${f.id}">${t.buyNow}</button>
+            <button type="button" class="btn btn-dark card-buy" data-buy-id="${f.id}">${t.quickBuyBtn}</button>
           </div>
         </article>
       `;
@@ -503,7 +612,6 @@
 
     el.headerBagCount.textContent = String(qtyTotal);
 
-    // Free delivery progress bar (>= 2000 logic fixed)
     const pct = Math.min(100, Math.round((subtotal / FREE_DELIVERY_THRESHOLD) * 100));
     el.deliveryPct.textContent = `${pct}%`;
     el.meterFill.style.width = `${pct}%`;
@@ -527,7 +635,6 @@
           : `Add ${bucketsLeft} more bucket${bucketsLeft > 1 ? "s" : ""} (${fmtRs(remaining)}) for FREE delivery`;
     }
 
-    // Cart item rows
     const activeItems = FLAVOURS.filter((f) => (cart[f.id] || 0) > 0);
     if (activeItems.length === 0) {
       el.cartItems.innerHTML = `<p class="cart-empty">${t.emptyCart}</p>`;
@@ -561,7 +668,6 @@
       qtyTotal === 0 ? fmtRs(0) : isFreeDelivery ? t.freeWord : fmtRs(delivery);
     el.cartTotal.textContent = fmtRs(total);
 
-    // Floating bar visibility
     const showFloating = qtyTotal > 0 && !floatingDismissed;
     el.floatingBar.classList.toggle("is-hidden", !showFloating);
     document.body.classList.toggle("has-floating-bar", showFloating);
@@ -667,7 +773,6 @@
     renderCart();
   }
 
-  // Review modal validation
   function updateReviewButton() {
     const name = el.revName.value.trim();
     const body = el.revBody.value.trim();
@@ -690,7 +795,6 @@
     }
   }
 
-  // Event Wiring
   el.langToggle.addEventListener("click", () => {
     lang = lang === "en" ? "ur" : "en";
     applyTranslations();
@@ -776,7 +880,6 @@
     }
   });
 
-  // Close dialogs on backdrop click
   document.querySelectorAll("dialog.modal").forEach((dialog) => {
     dialog.addEventListener("click", (e) => {
       if (e.target === dialog) dialog.close();
@@ -834,6 +937,5 @@
     }
   });
 
-  // Initial render
   applyTranslations();
 })();
