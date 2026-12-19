@@ -146,10 +146,16 @@ textarea {
 
 [dir="rtl"] .promo-track {
   animation: none;
+  width: 100%;
+  max-width: 100%;
   margin-inline: auto;
   padding-inline: 1rem;
   white-space: normal;
   text-align: center;
+}
+
+[dir="rtl"] .promo-track [aria-hidden="true"] {
+  display: none;
 }
 
 .site-header {
@@ -341,6 +347,11 @@ textarea {
   gap: 40px;
   align-items: center;
   padding-bottom: 48px;
+}
+
+.hero-copy,
+.hero-showcase {
+  min-width: 0;
 }
 
 .hero-meta-row {
@@ -657,8 +668,12 @@ textarea {
 
 .quick-actions {
   display: grid;
-  grid-template-columns: 1.25fr 0.75fr;
+  grid-template-columns: 1.15fr 0.85fr;
   gap: 10px;
+}
+
+.quick-actions .btn {
+  white-space: nowrap;
 }
 
 /* Trust Ribbon */
@@ -1656,11 +1671,32 @@ html[dir="rtl"] body {
   font-family: "Noto Nastaliq Urdu", "Plus Jakarta Sans", sans-serif;
 }
 
+html[dir="rtl"] .hero-kicker {
+  line-height: 1.9;
+  margin-bottom: 18px;
+}
+
 html[dir="rtl"] .hero-title {
   font-family: "Noto Nastaliq Urdu", serif;
+  line-height: 1.9;
+  padding-top: 16px;
+  margin-bottom: 16px;
+}
+
+html[dir="rtl"] .hero-specs strong {
+  direction: ltr;
+  unicode-bidi: isolate;
+}
+
+html[dir="rtl"] .quick-kicker {
   line-height: 1.75;
-  padding-top: 8px;
-  margin-bottom: 14px;
+  margin-bottom: 8px;
+}
+
+html[dir="rtl"] .quick-title {
+  display: block;
+  padding-top: 4px;
+  line-height: 1.85;
 }
 
 html[dir="rtl"] .section-title,
